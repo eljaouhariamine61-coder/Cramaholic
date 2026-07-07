@@ -1,0 +1,481 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    background: #f4f6f9;
+}
+
+.container {
+    display: flex;
+    height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    height: 100vh;
+    width: 260px;
+    background: #ffffff;
+    padding: 20px;
+    border-right: 1px solid #ddd;
+    
+}           
+    
+.logo-link {
+    text-decoration: none !important; /* Forces the underline away */
+    color: inherit; 
+    display: block; 
+    outline: none; /* Removes the dotted focus line when clicked */
+}
+
+.logo-link:hover, 
+.logo-link:active, 
+.logo-link:focus {
+    text-decoration: none !important; /* Ensures no underline on hover or click */
+}
+
+.logo {
+    color: #1e88e5;
+    margin-bottom: 30px;
+    
+}
+.logo-container {
+    text-decoration: none;
+    color: inherit;
+     display: inline-block;}
+
+.logo-container:hover {
+     opacity: 0.8;}
+    
+/* Sidebar Link Alignment */
+.logout-link {
+    display: flex !important;
+    align-items: center; /* Vertically centers the icon with the text */
+    padding: 12px 15px;
+    gap: 12px; /* Creates a consistent space between icon and text */
+    text-decoration: none !important;
+}
+
+/* Ensure the Logout button matches exactly */
+.logout-link {
+    margin-top: 10px;
+    color: #d32f2f;
+    font-weight: 600;
+    
+}
+
+.logout-link i {
+    width: 20px; /* Fixed width for icons ensures the text starts at the same spot */
+    text-align: center;
+}
+.logout-link:hover {
+    background: #ffebee;
+    color: #c62828;
+}
+       
+
+
+
+.profile {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.avatar {
+    width: 60px;
+    height: 60px;
+    background: #1e88e5;
+    color: #fff;
+    border-radius: 50%;
+    line-height: 60px;
+    font-size: 20px;
+    margin: 0 auto 10px;
+}
+
+.section-title {
+    margin: 20px 0 10px;
+    font-size: 12px;
+    color: #888;
+}
+
+.sidebar nav a {
+    display: block;
+    padding: 10px;
+    color: #333;
+    text-decoration: none;
+    border-radius: 6px;
+    margin-bottom: 5px;
+}
+
+.sidebar nav a:hover {
+    background: #e3f2fd;
+    color: #1e88e5;
+}
+
+/* MAIN */
+.main {
+    flex: 1;
+    padding: 25px;
+}
+
+/* TOP BAR */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+/* STATS */
+.stats {
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    
+
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+/* MIDDLE */
+/* Ensure the middle section grid is balanced */
+.middle {
+    display: grid;
+    grid-template-columns: 1.8fr 1.2fr; /* Balanced ratio */
+    gap: 25px;
+    margin-top: 25px;
+}
+
+/* Notification Card Styling */
+.notification-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.notification-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    background: #f8faff;
+    border-radius: 10px;
+    text-decoration: none;
+    color: inherit;
+    transition: 0.3s;
+    border: 1px solid #e3f2fd;
+}
+
+.notification-item:hover {
+    background: #e3f2fd;
+    transform: translateY(-2px);
+}
+
+.notif-icon {
+    width: 40px;
+    height: 40px;
+    background: #1e88e5;
+    color: white;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.notif-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.notif-title { font-weight: 700; font-size: 14px; }
+.notif-desc { font-size: 12px; color: #777; }
+
+.notif-badge {
+    margin-left: auto;
+    background: #ff5252;
+    color: white;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.empty-msg {
+    padding: 20px 0;
+    color: #999;
+    font-style: italic;
+    text-align: center;
+}
+
+
+
+
+.box {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.box ul {
+    margin-top: 10px;
+    list-style: none;
+}
+
+.box li {
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+/* ACTIONS */
+.actions {
+    margin-top: 25px;
+    display: flex;
+    gap: 15px;
+}
+
+.actions button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #1e88e5;
+    color: white;
+    cursor: pointer;
+}
+
+.actions button:hover {
+    background: #1565c0;
+}
+
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 15px 0;
+    color: #888;
+    font-size: 14px;
+}
+footer a {
+    color: #1e88e5;
+    text-decoration: none;
+}
+footer a:hover {
+    text-decoration: underline;
+}
+/* Add/Update these in your CSS file */
+.module-tag {
+    font-size: 0.85rem;
+    color: #1e88e5;
+    background: #e3f2fd;
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    margin-top: 5px;
+}
+
+.active {
+    background: #e3f2fd;
+    color: #1e88e5 !important;
+    font-weight: 600;
+}
+
+.card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-align: left !important; /* Overriding your center text */
+}
+
+.icon-box {
+    width: 45px;
+    height: 45px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.blue { background: #e3f2fd; color: #1e88e5; }
+.green { background: #e8f5e9; color: #2e7d32; }
+.orange { background: #fff3e0; color: #ef6c00; }
+.purple { background: #f3e5f5; color: #7b1fa2; }
+
+.box-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.btn-text {
+    background: none;
+    border: none;
+    color: #1e88e5;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.schedule-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0 !important;
+}
+
+.time { font-weight: bold; color: #1e88e5; }
+
+/* Alert 'update note' Styles */
+.alert {
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation: slideIn 0.3s ease-out;
+}
+
+.alert-success {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    border: 1px solid #c8e6c9;
+}
+
+.alert i {
+    font-size: 1.2rem;
+}
+
+.close-alert {
+    margin-left: auto;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: inherit;
+    cursor: pointer;
+    line-height: 1;
+}
+
+@keyframes slideIn {
+    from { transform: translateY(-10px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+
+
+
+
+
+
+
+
+/* afficher la derniere/actuelle note dans le formulaire d'ajout de note */
+.current-grade-badge {
+    background: #f8f9fa;
+    padding: 10px 15px;
+    border-radius: 6px;
+    display: inline-block;
+    margin: 10px 0;
+    border-left: 4px solid #1e88e5;
+}
+
+.current-grade-badge span {
+    color: #666;
+    font-size: 14px;
+    margin-right: 10px;
+}
+
+.has-grade { color: #2e7d32; font-size: 18px; }
+.no-grade { color: #888; font-style: italic; }
+
+/* "Grade" column to the main Student List table so you can see who has already been graded */
+
+.status-badge {
+    padding: 4px 10px;
+    border-radius: 15px;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    display: inline-block;
+}
+
+.status-badge.graded {
+    background: #e8f5e9; /* Light Green */
+    color: #2e7d32;
+}
+
+.status-badge.pending {
+    background: #fff3e0; /* Light Orange */
+    color: #ef6c00;
+}
+
+
+/* create the clean, professional sidebar look. 
+   CSS for the "Ecampus" Look    
+*/
+.messaging-drawer {
+    position: fixed;
+    right: -350px; /* Hidden by default */
+    top: 0;
+    width: 350px;
+    height: 100vh;
+    background: white;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+    transition: 0.3s;
+    z-index: 2000;
+}
+
+.messaging-drawer.active { right: 0; }
+
+.drawer-header {
+    padding: 20px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #eee;
+}
+
+#contactSearch {
+    width: 100%;
+    padding: 10px;
+    border-radius: 20px;
+    border: 1px solid #ddd;
+}
+
+.search-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    cursor: pointer;
+    border-bottom: 1px solid #f9f9f9;
+}
+
+.search-item:hover { background: #f0f7ff; }
+
+.search-item .name { font-weight: 600; font-size: 14px; }
+.search-item .role { font-size: 11px; color: #888; }
+
+/* the transition property. This creates 
+the "sliding" effect instead of the drawer just appearing instantly. */
+
+.messaging-drawer {
+    position: fixed;
+    right: -400px; /* Start off-screen */
+    top: 0;
+    width: 350px;
+    height: 100vh;
+    background: white;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+    transition: right 0.4s ease-in-out; /* The sliding magic */
+    z-index: 2000;
+}
+
+.messaging-drawer.active {
+    right: 0; /* Slide into view */
+}

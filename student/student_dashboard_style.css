@@ -1,0 +1,372 @@
+:root {
+    --sidebar-width: 280px;
+    --primary-blue: #0095f6;
+    --bg-gray: #f9fafb;
+    --border-color: #eff2f5;
+    --text-muted: #a1a5b7;
+    --text-dark: #181c32;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-gray);
+    color: var(--text-dark);
+}
+
+.app-container { display: flex; min-height: 100vh; }
+
+/* SIDEBAR STYLES */
+.sidebar {
+    width: var(--sidebar-width);
+    background: #fff;
+    border-right: 1px solid var(--border-color);
+    position: fixed;
+    height: 100vh;
+    padding: 25px;
+}
+
+.logo-text {
+    font-family: 'Brush Script MT', cursive;
+    color: var(--primary-blue);
+    font-size: 2.2rem;
+    margin-bottom: 40px;
+}
+
+.logo-container {
+    text-decoration: none;
+    color: inherit;
+     display: inline-block;}
+
+.logo-container:hover {
+     opacity: 0.8;}
+
+.menu-section {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin: 25px 0 10px 10px;
+    letter-spacing: 1px;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    text-decoration: none;
+    color: #5e6278;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 8px;
+    transition: all 0.2s;
+}
+
+.menu-item i { margin-right: 12px; width: 20px; text-align: center; font-size: 16px; }
+
+.menu-item:hover, .menu-item.active {
+    background-color: #f4f6fa;
+    color: var(--primary-blue);
+}
+
+.menu-item.soon span {
+    font-size: 10px;
+    background: #f1f1f2;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: auto;
+}
+
+/* CONTENT AREA */
+.content-wrapper {
+    margin-left: var(--sidebar-width);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* MODIFIED NAVBAR FOR ALIGNMENT */
+
+
+.navbar {
+    height: 75px;
+    background: #fff;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;  /* Centers items vertically */
+    padding: 0 35px;
+    
+    /* Ensure it stays on top and doesn't scroll with content */
+    position: sticky;
+    top: 0;
+    width: 100%; 
+    z-index: 100; 
+}
+
+
+
+.breadcrumb { font-size: 13px; color: var(--text-muted); }
+.breadcrumb a { text-decoration: none; color: #5e6278; }
+.breadcrumb .current { color: var(--text-dark); font-weight: 600; }
+
+/* MODIFIED NAV-RIGHT FOR ALIGNMENT */
+.nav-right { 
+    display: flex; 
+    align-items: center; /* Centers search bar and profile vertically */
+    gap: 25px; 
+}
+
+
+.avatar { width: 40px; height: 40px; border-radius: 8px; cursor: pointer; }
+
+/* DASHBOARD BODY */
+.dashboard-content { padding: 35px; }
+
+.page-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.page-title h1 { font-size: 20px; font-weight: 700; }
+.page-title p { color: var(--text-muted); font-size: 14px; }
+
+.btn-primary {
+    background: var(--primary-blue);
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+.card-label { font-size: 14px; font-weight: 600; color: var(--text-muted); }
+.card-value { font-size: 32px; font-weight: 700; margin: 10px 0; }
+.card-trend { font-size: 13px; font-weight: 500; }
+.positive { color: #50cd89; }
+
+/* USER PROFILE CONTAINER */
+
+/* Container must be relative for the absolute dropdown to work */
+.user-profile-container {
+    position: relative;
+    cursor: pointer;
+}
+
+/* Dropdown styling based on your screenshot */
+.user-dropdown {
+    position: absolute;
+    top: 55px;
+    right: 0;
+    /* Changed to auto so it grows with the name length */
+    width: auto; 
+    min-width: 280px; 
+    /* Max-width prevents it from becoming absurdly wide on huge screens */
+    max-width: 450px; 
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border: 1px solid var(--border-color);
+    display: none; 
+    z-index: 1000;
+    padding: 20px;
+}
+
+/* Show menu on hover (or use JS for click) */
+.user-profile-container:hover .user-dropdown {
+    display: block;
+}
+
+.dropdown-header {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Better spacing between avatar, text, and badge */
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
+    /* Keeps everything lined up in one row */
+    white-space: nowrap; 
+}
+
+.avatar-small { width: 45px; height: 45px; border-radius: 8px; }
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+    /* Removed overflow:hidden to ensure no '...' appears */
+}
+.user-name {
+    font-weight: 700;
+    font-size: 15px;
+    /* Removed text-overflow and ellipsis */
+    white-space: nowrap; 
+}
+.user-email { font-size: 12px; color: var(--text-muted); }
+
+.pro-badge {
+    /* Pushes the badge to the right while staying inside the header's flex flow */
+    margin-left: 10px; 
+    background: #f1faff;
+    color: #0095f6;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    /* Ensures the badge doesn't shrink when the name is long */
+    flex-shrink: 0; 
+}
+.dropdown-menu-items a, .menu-item-row {
+    display: flex;
+    align-items: center;
+    padding: 10px 5px;
+    text-decoration: none;
+    color: var(--text-dark);
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.dropdown-menu-items a i, .menu-item-row i {
+    width: 25px;
+    color: var(--text-muted);
+}
+
+.dropdown-menu-items a:hover { color: var(--primary-blue); }
+
+.menu-divider { height: 1px; background: var(--border-color); margin: 10px 0; }
+
+.lang-tag {
+    margin-left: auto;
+    background: #f9fafb;
+    border: 1px solid var(--border-color);
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Toggle Switch Styling */
+.switch { position: relative; display: inline-block; width: 34px; height: 18px; margin-left: auto; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 34px; }
+.slider:before { position: absolute; content: ""; height: 12px; width: 12px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
+input:checked + .slider { background-color: var(--primary-blue); }
+input:checked + .slider:before { transform: translateX(16px); }
+
+/* Logout Button */
+.logout-btn-link {
+    width: 100%;
+    background: none;
+    border: 1px solid var(--border-color);
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+}
+.logout-btn-link:hover { background: #f9fafb; }
+
+/* SCHEDULE TABLE STYLES */
+/* ----------------------------------------------------------------------
+-------------------------------------------
+--------------------------------------
+------------------------------------*/
+
+:root {
+    --sidebar-width: 280px;
+    --primary-blue: #0095f6;
+    --bg-gray: #f9fafb;
+    --border-color: #eff2f5;
+    --text-muted: #a1a5b7;
+    --text-dark: #181c32;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-gray);
+    color: var(--text-dark);
+}
+
+.app-container { display: flex; min-height: 100vh; }
+
+/* SIDEBAR STYLES */
+.sidebar {
+    width: var(--sidebar-width);
+    background: #fff;
+    border-right: 1px solid var(--border-color);
+    position: fixed; /* Keeps sidebar locked on the left */
+    height: 100vh;
+    padding: 25px;
+    z-index: 1001;
+}
+
+/* NEW WRAPPER STYLE */
+.main-layout-wrapper {
+    margin-left: var(--sidebar-width);/* Pushes all content to the right of the sidebar */
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Ensures the background covers the full height */
+}
+
+
+/* NAVBAR ADJUSTMENTS */
+.navbar {
+    height: 75px;
+    background: #fff;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 35px;
+    position: sticky; /* Stays at top while content scrolls */
+    top: 0;
+    width: 100%; 
+    z-index: 1000; 
+}
+
+/* DASHBOARD BODY */
+.dashboard-content {
+    padding: 35px;
+    width: 100%;
+    /* Remove any fixed heights here so the page grows with the table */
+}
+
+.content-wrapper {
+    width: 100%;
+    max-width: 1200px; /* Optional: keeps the table from getting TOO wide on huge monitors */
+    margin: 0 auto;    /* Centers the content within the main area */
+}
+
+
+/* Logo and Menu styles remain the same as your original */
+.logo-text {
+    font-family: 'Brush Script MT', cursive;
+    color: var(--primary-blue);
+    font-size: 2.2rem;
+    margin-bottom: 40px;
+}
+
+/* create the clean, professional sidebar look. 
+   CSS for the "Ecampus" Look    
+*/
+
